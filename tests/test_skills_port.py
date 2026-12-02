@@ -110,3 +110,64 @@ def test_a_skill_is_offered_once_its_tool_is_ported(tmp_path):
     (tmp_path / "tools.yaml").write_text(flipped, encoding="utf-8")
     assert "nz-court-calendar" in offered_skills(names, load_manifest(tmp_path / "tools.yaml"))
     assert "what-if-dashboard" not in offered_skills(names, load_manifest(tmp_path / "tools.yaml"))
+
+
+def _skill(dirpath: Path, name: str) -> Path:
+    (dirpath / name).mkdir(parents=True)
+    (dirpath / name / "SKILL.md").write_text(f"---\nname: {name}\n---\n", encoding="utf-8")
+    return dirpath / name
+
+
+def test_prune_skills_removes_folders_not_kept(tmp_path):
+    # A7: sync used to only write, so a withheld/removed/renamed skill stayed in the workspace.
+    from harness.module_e.skills import prune_skills
+    out = tmp_path / ".opencode" / "skills"
+    for n in ("keep-me", "stale-one", "stale-two"):
+        _skill(out, n)
+    (out / "stray.txt").write_text("not a skill folder", encoding="utf-8")
+    removed = prune_skills(out, {"keep-me"})
+    assert sorted(removed) == ["stale-one", "stale-two"]
+    assert sorted(p.name for p in out.iterdir()) == ["keep-me", "stray.txt"]
+
+
+def test_prune_skills_survives_a_locked_folder(tmp_path, monkeypatch):
+    # Windows refuses to delete a file a running opencode holds open: log, carry on, retry next mount.
+    import shutil
+    from harness.module_e import skills as sk
+    out = tmp_path / "skills"
+    _skill(out, "locked"), _skill(out, "free")
+
+    real = shutil.rmtree
+    def fake_rmtree(path, *a, **k):
+        if Path(path).name == "locked":
+            raise PermissionError(32, "being used by another process", str(path))
+        return real(path, *a, **k)
+    monkeypatch.setattr(sk.shutil, "rmtree", fake_rmtree)
+    assert sk.prune_skills(out, set()) == ["free"]
+    assert (out / "locked").exists() and not (out / "free").exists()
+
+
+def test_prune_skills_never_follows_a_link_out_of_the_skills_folder(tmp_path):
+    import os
+    from harness.module_e.skills import prune_skills
+    outside = _skill(tmp_path / "elsewhere", "precious")
+    out = tmp_path / "skills"
+    out.mkdir()
+    try:
+        os.symlink(outside, out / "linked", target_is_directory=True)
+    except OSError:
+        pytest.skip("this machine cannot create directory symlinks")
+    prune_skills(out, set())
+    assert (outside / "SKILL.md").is_file()
+    assert not (out / "linked").exists()
+
+
+def test_mount_removes_skills_left_by_an_earlier_mount(tmp_path):
+    from scripts.stand_up_opencode import sync_mount
+    ws = tmp_path / "ws"
+    out = ws / ".opencode" / "skills"
+    _skill(out, "nz-court-calendar"), _skill(out, "an-old-renamed-skill")
+    sync_mount(ws, DATA.parent / "opencode-a1", "m-test", "LOCAL_PREFERRED", 7373)
+    names = {p.name for p in out.iterdir()}
+    assert "nz-court-calendar" not in names and "an-old-renamed-skill" not in names
+    assert "without-prejudice-detector" in names
