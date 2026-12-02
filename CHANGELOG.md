@@ -14,6 +14,7 @@ single source — the drift test pins `harness.__version__` to it).
   nz-data-structure-protocol and nz-varlock.
 - Skills whose tool is not built yet are no longer offered to agents (5 of 26 offered until
   the deferred tools are ported).
+- Mounting a workspace now removes skills that are no longer offered or uploaded.
 
 ### Changed
 - Brought the version label up to the release number.
