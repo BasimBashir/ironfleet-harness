@@ -46,3 +46,11 @@ def test_sync_skills_writes_into_the_workspace_tree():
         paths = sync_skills(DATA / "skills", out)
         assert len(paths) == 26
         assert (out / "nz-court-calendar" / "SKILL.md").is_file()
+
+
+def test_no_shipped_skill_mentions_cognee():
+    """Part A point 3: Cognee is not used anywhere; no bundled skill may tell agents to use it."""
+    hits = [f"{p.parent.name}:{i}" for p in sorted((DATA / "skills").glob("*/SKILL.md"))
+            for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+            if "cognee" in line.lower()]
+    assert hits == []
