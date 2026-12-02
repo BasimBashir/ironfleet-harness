@@ -54,3 +54,44 @@ def test_no_shipped_skill_mentions_cognee():
             for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
             if "cognee" in line.lower()]
     assert hits == []
+
+
+RULE9_TOP = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+
+
+def _rule9_problems(skill_dir: Path) -> list[str]:
+    """Rule 9 of the Portable Tool Standard (Part A points 4-5): only six top-level keys, each a
+    single-line `key: value`; everything else one indented level under `metadata`."""
+    import re
+    import yaml
+    raw = (skill_dir / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    front = raw.split("---", 2)[1]
+    probs, in_meta = [], False
+    for n, line in enumerate(front.strip("\n").splitlines(), 2):
+        top = re.fullmatch(r"([A-Za-z][\w-]*):(.*)", line)
+        sub = re.fullmatch(r"  ([A-Za-z][\w-]*):(.*)", line)
+        if top:
+            key, val = top[1], top[2].strip()
+            in_meta = key == "metadata"
+            if key not in RULE9_TOP:
+                probs.append(f"line {n}: top-level key {key!r} must move under metadata")
+            elif not in_meta and (not val or val[0] in ">|"):
+                probs.append(f"line {n}: {key} must be a single-line value")
+        elif sub and in_meta:
+            if not sub[2].strip() or sub[2].strip()[0] in ">|[{":
+                probs.append(f"line {n}: metadata.{sub[1]} must be a single-line scalar")
+        else:
+            probs.append(f"line {n}: not a single-line `key: value` ({line.strip()[:40]!r})")
+    fm = yaml.safe_load(front)
+    if fm.get("name") != skill_dir.name:
+        probs.append(f"name {fm.get('name')!r} differs from the folder")
+    for k, v in (fm.get("metadata") or {}).items():
+        if isinstance(v, (dict, list)):
+            probs.append(f"metadata.{k} is not a scalar")
+    return probs
+
+
+def test_shipped_skills_pass_rule_9():
+    bad = {d.name: p for d in sorted((DATA / "skills").iterdir()) if d.is_dir()
+           if (p := _rule9_problems(d))}
+    assert bad == {}, "\n".join(f"{k}: {v[:3]}" for k, v in bad.items())
