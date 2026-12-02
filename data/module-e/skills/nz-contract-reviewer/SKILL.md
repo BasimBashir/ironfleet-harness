@@ -3,7 +3,7 @@ name: nz-contract-reviewer
 description: >
   Use this skill whenever a commercial contract, vendor agreement, service
   agreement, or any binding legal document needs clause-by-clause review
-  against NZ commercial standards and OAIP playbook positions. Invoke when
+  against NZ commercial standards and the organisation's playbook positions. Invoke when
   @CLERK or @STRAT receives a contract for review, when a counterparty
   agreement arrives, or when a user asks to review, redline, or assess any
   contract. Also invoke when assessing NDA risk, IP clauses, data protection
@@ -23,7 +23,7 @@ trust_tier_required: 2
 # nz-contract-reviewer
 
 ## Purpose
-Reviews commercial contracts clause-by-clause against NZ law and OAIP
+Reviews commercial contracts clause-by-clause against NZ law and the organisation's
 playbook positions. Classifies deviations as GREEN/YELLOW/RED, generates
 redline suggestions, and produces a structured risk assessment per the
 severity × likelihood matrix.
@@ -57,7 +57,7 @@ Before processing:
 | `contract_text` | `str` | Yes | Full text of the contract to review |
 | `contract_type` | `str` | No | e.g. "SaaS", "services", "NDA", "supply" |
 | `party_side` | `str` | No | `"client"` \| `"vendor"` \| `"licensor"` \| `"licensee"` |
-| `playbook` | `dict` | No | OAIP standard positions — if absent, use NZ commercial standards |
+| `playbook` | `dict` | No | Standard playbook positions — if absent, use NZ commercial standards |
 | `trust_tier` | `str` | Yes | T0–T3 |
 | `operator_override` | `bool` | No | Required for T0. Default: false |
 
