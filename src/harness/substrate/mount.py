@@ -65,10 +65,14 @@ MATTERS_ROOT = Path.home() / "spike-ws-a1" / "matters"
 OLLAMA_URL = "http://127.0.0.1:11434/v1"
 OPENCODE_EXE = os.path.join(os.environ.get("APPDATA", ""), "npm", "opencode.cmd")
 
-# Env hardening from precheck §5: no model-catalog fetch, no telemetry handshake.
+# Env hardening from precheck §5: no model-catalog fetch, no telemetry handshake, and
+# OPENCODE_DISABLE_EXTERNAL_SKILLS: OpenCode 1.18.25 otherwise also loads skills from the
+# user's global skill folders, so this keeps the agent to the skills the harness synced
+# into the workspace.
 HARDEN_ENV = {
     "OPENCODE_DISABLE_MODELS_FETCH": "1",
     "OPENCODE_DISABLE_TELEMETRY": "1",
+    "OPENCODE_DISABLE_EXTERNAL_SKILLS": "1",
     "DO_NOT_TRACK": "1",
 }
 

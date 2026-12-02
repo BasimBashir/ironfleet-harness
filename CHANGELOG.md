@@ -7,6 +7,8 @@ single source — the drift test pins `harness.__version__` to it).
 ## [1.0.3] — unreleased
 
 ### Fixed
+- Agents no longer load skills from the user's global skill folders
+  (`OPENCODE_DISABLE_EXTERNAL_SKILLS=1`).
 - Removed the company name from the nz-contract-reviewer skill.
 - Removed the Cognee and Neo4j references from nz-memory-systems,
   nz-data-structure-protocol and nz-varlock.
