@@ -5,8 +5,8 @@ description: >
   needs to handle API keys, credentials, or secrets. Invoke when setting up
   a new development environment, when adding a new API key to Iron Fleet,
   when validating that secrets are properly masked, or when any code touches
-  NUTRIENT_DWS_API_KEY, OPENROUTER_API_KEY, COGNEE credentials, or any other
-  sensitive configuration. Also invoke immediately if a secret has been
+  NUTRIENT_DWS_API_KEY, OPENROUTER_API_KEY, or any other sensitive
+  configuration. Also invoke immediately if a secret has been
   exposed in a session, terminal output, or git commit. Adapted from
   wrsmith108/varlock-claude-skill — Iron Fleet contextualised for NZ legal
   platform secret management, Nutrient key rotation protocol, and
@@ -48,7 +48,6 @@ The Nutrient DWS API key was exposed in a session (Test run 20260320_182500).
 |---|---|---|---|
 | `NUTRIENT_DWS_API_KEY` | `NUTRIENT_DWS_API_KEY` | CRITICAL | nz-nutrient-processor |
 | `OPENROUTER_API_KEY` | `OPENROUTER_API_KEY` | CRITICAL | Agent LLM routing |
-| `COGNEE_API_KEY` | `COGNEE_API_KEY` | HIGH | Memory/GraphRAG |
 | `GITLAB_TOKEN` | `GITLAB_TOKEN` | HIGH | CI/CD, Basim PR gate |
 | `NEO4J_PASSWORD` | `NEO4J_PASSWORD` | HIGH | Knowledge graph |
 | `PGVECTOR_PASSWORD` | `PGVECTOR_PASSWORD` | HIGH | Vector RAG |
@@ -84,9 +83,6 @@ NUTRIENT_DWS_API_KEY=
 
 # @type=string @sensitive
 OPENROUTER_API_KEY=
-
-# @type=string @sensitive
-COGNEE_API_KEY=
 
 # @type=string @sensitive
 GITLAB_TOKEN=

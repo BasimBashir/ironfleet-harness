@@ -5,12 +5,12 @@ description: >
   graph memory layer, when @STRAT or @HUNTER need to persist entity
   relationships across long-running matters, when designing graph schemas
   for entity_graph_schema.json, or when adding new node or edge types to
-  the Cognee Neo4j knowledge graph. Also invoke when designing data
+  the knowledge graph. Also invoke when designing data
   structures for vulnerability mapping, cross-matter entity tracking, or
   any graph-based long-term memory that must survive across agent sessions.
   Adapted from k-kolomeitsev/data-structure-protocol — Iron Fleet
-  contextualised for NZ legal entity graphs, SIM-A-18 knowledge-graph-
-  vulnerability-mapper, and Cognee Neo4j integration.
+  contextualised for NZ legal entity graphs and SIM-A-18 knowledge-graph-
+  vulnerability-mapper.
 mode: GLASS
 version: 1.0.0
 source_kernel: nz_data_structure_protocol.py
@@ -27,7 +27,7 @@ Graph-based data structure design for Iron Fleet long-term memory. Adapted
 from k-kolomeitsev/data-structure-protocol.
 
 Target: SIM-A-18 `knowledge-graph-vulnerability-mapper` and the graph memory
-layer over `entity_graph_schema.json` in Iron Fleet's Cognee Neo4j instance.
+layer over `entity_graph_schema.json`.
 
 ## Iron Fleet Entity Graph Schema
 

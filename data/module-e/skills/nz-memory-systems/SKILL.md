@@ -9,8 +9,8 @@ description: >
   all source documents. Also invoke when setting up a new matter in Iron
   Fleet and deciding which memory architecture to use. Adapted from
   muratcankoylan/Agent-Skills-for-Context-Engineering memory-systems —
-  Iron Fleet contextualised for NZ legal matter lifecycles, Cognee
-  GraphRAG, privilege-safe memory, and multi-agent coordination.
+  Iron Fleet contextualised for NZ legal matter lifecycles, privilege-safe
+  memory, and multi-agent coordination.
 mode: GLASS
 version: 1.0.0
 source_kernel: nz_memory_systems.py
@@ -66,28 +66,6 @@ return {
 # Next invocation receives updated CaseState as input
 ```
 
-### Option 3 — Cognee GraphRAG (complex matters)
-Use the existing Cognee Neo4j knowledge graph for matters with:
-- > 50 documents
-- Multi-party disputes
-- Cross-matter entity tracking (same counterparty across matters)
-
-**Entity types for NZ legal matters:**
-- `Party` — plaintiff, defendant, counsel, judge
-- `Document` — affidavit, correspondence, judgment
-- `Issue` — legal issue with statute/case citation
-- `DeadlineEvent` — filing dates, hearing dates
-- `PrivilegeRecord` — wp_status per correspondence item
-
-**Graph relationships:**
-```
-Party --[FILED]--> Document
-Document --[EXHIBITS]--> Document
-Issue --[GOVERNED_BY]--> Statute
-PrivilegeRecord --[CLASSIFIES]--> Document
-DeadlineEvent --[APPLIES_TO]--> Issue
-```
-
 ### Option 4 — Vector RAG (judgment retrieval)
 Use PGVector for semantic search over the judgment corpus. Already
 configured in Iron Fleet. Best for:
@@ -101,7 +79,7 @@ configured in Iron Fleet. Best for:
 |---|---|---|---|
 | Single transaction | < 20 | < 1 week | Scratchpad |
 | Standard litigation | 20–100 | 1–6 months | CaseState |
-| Complex multi-party | 100+ | > 6 months | Cognee GraphRAG |
+| Complex multi-party | 100+ | > 6 months | the sqlite-vec index over the matter corpus (`ironfleet_corpus_search`) |
 | Case law research | Any | Any | Vector RAG |
 
 ## Privilege-Safe Memory Rules
