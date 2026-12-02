@@ -28,7 +28,9 @@ def test_sync_mount_writes_the_full_s7c_mount(tmp_path):
     assert (guard_dir(ws) / "allowed.json").is_file()
     assert (ws / ".opencode" / "agent" / "hunter.md").is_file()
     assert (ws / ".opencode" / "agent" / "hunter-drive.md").is_file()
-    assert (ws / ".opencode" / "skills" / "nz-court-calendar" / "SKILL.md").is_file()
+    assert (ws / ".opencode" / "skills" / "without-prejudice-detector" / "SKILL.md").is_file()
+    # A5: a skill whose tool is deferred is withheld, so the agent refuses instead of guessing
+    assert not (ws / ".opencode" / "skills" / "nz-court-calendar").exists()
 
 
 def test_mount_carries_all_eighteen_personas_and_their_drive_twins(tmp_path):
@@ -118,12 +120,18 @@ def test_guard_log_survives_a_second_sync(tmp_path):
     assert len(lines) == 1 and json.loads(lines[0])["tag"] == "text.complete"
 
 
-def test_all_twenty_six_skill_docs_ship_in_the_mount(tmp_path):
+OFFERED_SKILLS = {"nz-statutory-demand-validator", "without-prejudice-detector",
+                  "affidavit-formatter", "correspondence-tone-analyser", "summariser"}
+
+
+def test_only_skills_with_a_working_tool_or_prompt_only_ship_in_the_mount(tmp_path):
+    # A5 (Part A point 1, option 1): ported tool, or prompt-only by design (BATCH.md s3).
+    # what-if-dashboard (ruled DROP) and every deferred-tool skill are withheld.
     from scripts.stand_up_opencode import sync_mount
     ws = tmp_path / "ws"
     sync_mount(ws, DATA / "opencode-a1", "m-test", "LOCAL_PREFERRED", 7373)
-    docs = sorted((ws / ".opencode" / "skills").glob("*" + "/SKILL.md"))
-    assert len(docs) == 26
+    docs = {p.parent.name for p in (ws / ".opencode" / "skills").glob("*/SKILL.md")}
+    assert docs == OFFERED_SKILLS
 
 
 def test_auditor_is_the_only_persona_with_an_enabled_tool(tmp_path):

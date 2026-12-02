@@ -95,3 +95,18 @@ def test_shipped_skills_pass_rule_9():
     bad = {d.name: p for d in sorted((DATA / "skills").iterdir()) if d.is_dir()
            if (p := _rule9_problems(d))}
     assert bad == {}, "\n".join(f"{k}: {v[:3]}" for k, v in bad.items())
+
+
+def test_a_skill_is_offered_once_its_tool_is_ported(tmp_path):
+    # A5: withholding follows tools.yaml, so porting a tool un-withholds its skill with no other edit.
+    from harness.module_e.skills import offered_skills
+    from harness.module_e.tools import load_manifest
+    names = {p.name for p in (DATA / "skills").iterdir() if p.is_dir()}
+    assert "nz-court-calendar" not in offered_skills(names, load_manifest(DATA / "tools.yaml"))
+    text = (DATA / "tools.yaml").read_text(encoding="utf-8")
+    row = text.index("name: ironfleet_court_calendar")
+    end = text.index("status: deferred", row)
+    flipped = text[:end] + "status: ported  " + text[end + len("status: deferred"):]
+    (tmp_path / "tools.yaml").write_text(flipped, encoding="utf-8")
+    assert "nz-court-calendar" in offered_skills(names, load_manifest(tmp_path / "tools.yaml"))
+    assert "what-if-dashboard" not in offered_skills(names, load_manifest(tmp_path / "tools.yaml"))
