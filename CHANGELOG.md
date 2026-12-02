@@ -4,6 +4,55 @@ All notable changes to the IronFleet harness. Versions follow the zip name
 (`IronFleet-harness-<version>-<os>.zip`) and `pyproject.toml` (`version`, the
 single source — the drift test pins `harness.__version__` to it).
 
+## [1.0.3] — unreleased
+
+### Fixed
+- Removed the company name from the nz-contract-reviewer skill.
+- Removed the Cognee and Neo4j references from nz-memory-systems,
+  nz-data-structure-protocol and nz-varlock.
+
+### Changed
+- Brought the version label up to the release number.
+
+## [1.0.2] — 2026-11-27
+
+### Added
+- IronFleet.app packer and Darwin packaging fixes on macOS.
+
+### Fixed
+- Moot statutory-demand blocks.
+- Honest provider errors.
+- Verify timeout.
+
+## [1.0.1] — 2026-11-18
+
+### Fixed
+- Ship `bin/`.
+- Keep agents working after a refused read.
+- Disk check.
+
+## [1.0.0] — 2026-11-16
+
+First tagged release of the harness platform (M12 plus the UX pass; M10 and
+M11 are recorded under 0.2.0).
+
+### Added
+- Guided workspace UX-1…UX-7: matter-first command centre, run execution
+  overview, dependency stepper, typed activity stream, evidence-first document
+  viewer, shared polish, and end-to-end acceptance.
+- Public signup with admin approval; collapsible run drawer; live worker leg
+  with run-driven lifecycle advance; deadline register.
+- Live streaming of every agent step and LLM call, with usage per model and per
+  user.
+- M12 Release A pack and weekly report.
+
+### Fixed
+- Agent workspaces no longer leak files across matters.
+- Directory corpus sources account for every file.
+
+### Changed
+- Public README, all-rights-reserved licence, and ignored local case material.
+
 ## [0.2.0] — 2026-11-10
 
 First packaged release of the platform layer (M1–M10). The engine (gate, trace,
