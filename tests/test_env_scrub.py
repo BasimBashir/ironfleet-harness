@@ -268,3 +268,10 @@ def test_run_opencode_session_threads_the_env(monkeypatch):
     assert code == 0 and text == "ok"
     assert calls["env"] == {"OPENCODE_DISABLE_MODELS_FETCH": "1"}, \
         "the scrubbed env must reach run_opencode, not stop at the session wrapper"
+
+
+def test_child_env_switches_off_opencode_external_skill_folders():
+    # Part A / A6: without this, opencode 1.18.25 also loads skills from the user's global
+    # folders (P0.4 measured 34 outside skills leaking into a one-skill workspace).
+    from scripts.stand_up_opencode import child_env
+    assert child_env(ws="/tmp/ws").get("OPENCODE_DISABLE_EXTERNAL_SKILLS") == "1"
