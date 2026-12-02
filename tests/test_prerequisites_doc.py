@@ -3,6 +3,8 @@ must be named in the doc, discovered FROM the code (R2 spec 15 s2.3)."""
 from __future__ import annotations
 
 import tomllib
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,3 +67,32 @@ def test_changelog_covers_the_current_version():
     import harness
     cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert f"[{harness.__version__}]" in cl, "CHANGELOG.md must carry the current version"
+
+
+def _release_tags() -> list[tuple[int, ...]]:
+    """Release tags (vX.Y.Z) from git, newest last; empty outside a git checkout."""
+    import re
+    import subprocess
+    try:
+        out = subprocess.run(["git", "tag", "--list", "v*"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    return sorted(tuple(map(int, m.groups()))
+                  for m in re.finditer(r"^v(\d+)\.(\d+)\.(\d+)$", out, re.M))
+
+
+def test_version_is_not_older_than_the_newest_release_tag():
+    # Part A point 6: 1.0.0-1.0.2 shipped while pyproject still said 0.2.0.
+    import harness
+    tags = _release_tags()
+    if not tags:
+        pytest.skip("no git release tags here")
+    assert tuple(map(int, harness.__version__.split("."))) >= tags[-1]
+
+
+def test_changelog_covers_every_release_tag():
+    cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    missing = [".".join(map(str, t)) for t in _release_tags()
+               if "[" + ".".join(map(str, t)) + "]" not in cl]
+    assert missing == [], f"CHANGELOG.md has no entry for {missing}"
