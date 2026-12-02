@@ -12,6 +12,8 @@ single source — the drift test pins `harness.__version__` to it).
 - Removed the company name from the nz-contract-reviewer skill.
 - Removed the Cognee and Neo4j references from nz-memory-systems,
   nz-data-structure-protocol and nz-varlock.
+- Skills whose tool is not built yet are no longer offered to agents (5 of 26 offered until
+  the deferred tools are ported).
 
 ### Changed
 - Brought the version label up to the release number.

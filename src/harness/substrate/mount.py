@@ -26,7 +26,7 @@ from harness.providers.http_fetch import openai_fetch  # noqa: F401
 from harness.trace import TraceStore  # noqa: F401
 from harness.agent_memory import MemoryStore, apply_to_agent_md
 from harness.egress_proxy import EgressProxy
-from harness.module_e.skills import sync_skills
+from harness.module_e.skills import offered_skills, sync_skills
 from harness.module_e.guard import render_guard_plugin
 from harness.module_e.personas import generate_all
 from harness.module_e.tools import ToolEntry, declared_tools, load_manifest, ported_tools
@@ -312,7 +312,9 @@ def sync_mount(ws: Path, mount: Path, matter_ref: str, classification: str,
     root, _src = resolve_store_root()
     inject_memory(ws / ".opencode" / "agent", MODULE_E / "personas.yaml",
                   MemoryStore.open_existing(root / "agent_memory.db"))
-    sync_skills(MODULE_E / "skills", ws / ".opencode" / "skills")
+    sync_skills(MODULE_E / "skills", ws / ".opencode" / "skills",
+                only=offered_skills(
+                    {p.name for p in (MODULE_E / "skills").iterdir() if p.is_dir()}, manifest))
     if (root / "skills").is_dir():  # M13.6 admin-uploaded SKILL.md files (service/skills.py)
         sync_skills(root / "skills", ws / ".opencode" / "skills")
     (ws / ".opencode" / "plugins").mkdir(parents=True, exist_ok=True)

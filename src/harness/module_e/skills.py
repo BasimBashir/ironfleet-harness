@@ -6,6 +6,24 @@ import yaml
 
 _NAME = re.compile(r"^[a-z0-9-]+$")
 
+# Prompt-only by design: SKILL.md + __init__.py, no scripts/ dir and so no tool row
+# (data/module-e/BATCH.md section 3). They ship with no tool and are still offered.
+PROMPT_ONLY_SKILLS = frozenset({
+    "affidavit-formatter", "correspondence-tone-analyser", "summariser",
+})
+
+
+def offered_skills(names, manifest) -> set[str]:
+    """The subset of skill folder `names` offered to agents under A5's rule: the skill has a
+    `status: ported` tool row whose `source:` lives under `skills/<name>/`, or it is prompt-only
+    by design (BATCH.md section 3). Every other shipped skill is withheld — the agent refuses
+    instead of working out dates or money itself. `manifest` is what tools.load_manifest returns."""
+    ported_sources = [t.source for t in manifest.values()
+                      if t.status == "ported" and t.source]
+    return {n for n in names
+            if n in PROMPT_ONLY_SKILLS
+            or any(s.startswith(f"skills/{n}/") for s in ported_sources)}
+
 def normalise_skill_md(raw: str, dir_name: str) -> str:
     """Normalise frontmatter to what opencode 1.18.25's skill loader requires: `name` matching
     the directory (lowercase alphanumeric + hyphens) and a description long enough for the model
@@ -39,10 +57,14 @@ def normalise_skill_md(raw: str, dir_name: str) -> str:
         lines.insert(0, f"name: {dir_name}")
     return "---" + "\n".join(lines) + "\n---" + parts[2]
 
-def sync_skills(src: Path, out: Path) -> list[Path]:
+def sync_skills(src: Path, out: Path, only: set[str] | None = None) -> list[Path]:
+    """Copy every skill under `src` to `out`, unless `only` is given, in which case a folder whose
+    name is not in it is skipped. Default (None) keeps the previous copy-everything behaviour."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
     for d in sorted(p for p in src.iterdir() if p.is_dir()):
+        if only is not None and d.name not in only:
+            continue
         # newline="" both ways: the read must not translate the source's line endings and the
         # write must not re-translate them to CRLF on Windows (normalise already handled LF).
         raw = (d / "SKILL.md").read_text(encoding="utf-8", newline="")
