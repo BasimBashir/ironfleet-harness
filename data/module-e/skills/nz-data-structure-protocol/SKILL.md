@@ -1,23 +1,14 @@
 ---
 name: nz-data-structure-protocol
-description: >
-  Use this skill whenever SIM-A-18 needs to design or extend the knowledge
-  graph memory layer, when @STRAT or @HUNTER need to persist entity
-  relationships across long-running matters, when designing graph schemas
-  for entity_graph_schema.json, or when adding new node or edge types to
-  the knowledge graph. Also invoke when designing data
-  structures for vulnerability mapping, cross-matter entity tracking, or
-  any graph-based long-term memory that must survive across agent sessions.
-  Adapted from k-kolomeitsev/data-structure-protocol — Iron Fleet
-  contextualised for NZ legal entity graphs and SIM-A-18 knowledge-graph-
-  vulnerability-mapper.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_data_structure_protocol.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever SIM-A-18 needs to design or extend the knowledge graph memory layer, when @STRAT or @HUNTER need to persist entity relationships across long-running matters, when designing graph schemas for entity_graph_schema.json, or when adding new node or edge types to the knowledge graph. Also invoke when designing data structures for vulnerability mapping, cross-matter entity tracking, or any graph-based long-term memory that must survive across agent sessions. Adapted from k-kolomeitsev/data-structure-protocol — Iron Fleet contextualised for NZ legal entity graphs and SIM-A-18 knowledge-graph- vulnerability-mapper.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_data_structure_protocol.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # nz-data-structure-protocol

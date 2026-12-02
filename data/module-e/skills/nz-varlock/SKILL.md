@@ -1,23 +1,14 @@
 ---
 name: nz-varlock
-description: >
-  Use this skill whenever any Iron Fleet agent, script, or developer session
-  needs to handle API keys, credentials, or secrets. Invoke when setting up
-  a new development environment, when adding a new API key to Iron Fleet,
-  when validating that secrets are properly masked, or when any code touches
-  NUTRIENT_DWS_API_KEY, OPENROUTER_API_KEY, or any other sensitive
-  configuration. Also invoke immediately if a secret has been
-  exposed in a session, terminal output, or git commit. Adapted from
-  wrsmith108/varlock-claude-skill — Iron Fleet contextualised for NZ legal
-  platform secret management, Nutrient key rotation protocol, and
-  references/env_vars.md enforcement.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_varlock.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 0
+description: Use this skill whenever any Iron Fleet agent, script, or developer session needs to handle API keys, credentials, or secrets. Invoke when setting up a new development environment, when adding a new API key to Iron Fleet, when validating that secrets are properly masked, or when any code touches NUTRIENT_DWS_API_KEY, OPENROUTER_API_KEY, or any other sensitive configuration. Also invoke immediately if a secret has been exposed in a session, terminal output, or git commit. Adapted from wrsmith108/varlock-claude-skill — Iron Fleet contextualised for NZ legal platform secret management, Nutrient key rotation protocol, and references/env_vars.md enforcement.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_varlock.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 0
 ---
 
 # nz-varlock

@@ -1,22 +1,14 @@
 ---
 name: nz-recursive-decomposition
-description: >
-  Use this skill whenever @HUNTER needs to process more than 20 documents,
-  when @STRAT is reasoning over a full NZ case history that exceeds context
-  limits, when @AUDITOR needs to cross-validate outputs across large discovery
-  sets, or when @SUMMARISER needs to produce two-level summaries of large
-  document bundles. Invoke automatically when estimated token count exceeds
-  40k or when document count exceeds 20. Uses filter → narrow → deep-analyse
-  cycles to avoid context overflow. Adapted from recursive-decomposition skill
-  — Iron Fleet contextualised for NZ High Court judgment sets, SIM-A-20
-  corpus processing, and GLASS-tier pre-filtering before IRON-tier reasoning.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_recursive_decomposition.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 0
+description: Use this skill whenever @HUNTER needs to process more than 20 documents, when @STRAT is reasoning over a full NZ case history that exceeds context limits, when @AUDITOR needs to cross-validate outputs across large discovery sets, or when @SUMMARISER needs to produce two-level summaries of large document bundles. Invoke automatically when estimated token count exceeds 40k or when document count exceeds 20. Uses filter → narrow → deep-analyse cycles to avoid context overflow. Adapted from recursive-decomposition skill — Iron Fleet contextualised for NZ High Court judgment sets, SIM-A-20 corpus processing, and GLASS-tier pre-filtering before IRON-tier reasoning.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_recursive_decomposition.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 0
 ---
 
 # nz-recursive-decomposition

@@ -1,22 +1,15 @@
 ---
 name: pagination-index-mapper
-description: >
-  Use this skill whenever an electronic hearing bundle or common bundle requires
-  exhibit tab positions to be mapped to absolute PDF page numbers before
-  @CITATION can apply bounding-box highlights or before hearing-bundle-assembler
-  (BN-04) assembles the final bundle. Invoke when any PDF bundle is ingested
-  that contains an exhibit tab index, even if the user has not explicitly
-  requested pagination mapping. Do not pass bundle documents to @CITATION
-  without running this skill first.
-mode: GLASS
-version: 1.0.0
-source_kernel: pagination_index_mapper.py
-function: run
-dependencies:
-  - exhibit-numberer
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever an electronic hearing bundle or common bundle requires exhibit tab positions to be mapped to absolute PDF page numbers before @CITATION can apply bounding-box highlights or before hearing-bundle-assembler (BN-04) assembles the final bundle. Invoke when any PDF bundle is ingested that contains an exhibit tab index, even if the user has not explicitly requested pagination mapping. Do not pass bundle documents to @CITATION without running this skill first.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: pagination_index_mapper.py
+  function: run
+  dependencies: exhibit-numberer
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # pagination-index-mapper

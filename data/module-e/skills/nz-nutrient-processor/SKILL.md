@@ -1,22 +1,14 @@
 ---
 name: nz-nutrient-processor
-description: >
-  Use this skill whenever @CLERK needs to redact PII from discovery documents,
-  digitally sign affidavits or correspondence, convert DOCX outputs to PDF/A
-  for HCR-compliant bundle assembly, perform OCR on scanned documents where
-  kreuzberg's Tesseract path is insufficient, or programmatically fill NZ court
-  forms. Only invoke for OPEN-classified documents — never route WP or WPSATC
-  documents through this skill. Adapted from PSPDFKit-labs/nutrient-agent-skill
-  — Iron Fleet contextualised for NZ legal workflows, privilege-safe cloud
-  routing, and ENABLE_PRIVILEGE_GUARD enforcement.
-mode: IRON
-version: 1.0.0
-source_kernel: nz_nutrient_processor.py
-function: run
-author: iron-fleet
-permissions:
-  - api_access
-trust_tier_required: 1
+description: Use this skill whenever @CLERK needs to redact PII from discovery documents, digitally sign affidavits or correspondence, convert DOCX outputs to PDF/A for HCR-compliant bundle assembly, perform OCR on scanned documents where kreuzberg's Tesseract path is insufficient, or programmatically fill NZ court forms. Only invoke for OPEN-classified documents — never route WP or WPSATC documents through this skill. Adapted from PSPDFKit-labs/nutrient-agent-skill — Iron Fleet contextualised for NZ legal workflows, privilege-safe cloud routing, and ENABLE_PRIVILEGE_GUARD enforcement.
+metadata:
+  mode: IRON
+  version: 1.0.0
+  source_kernel: nz_nutrient_processor.py
+  function: run
+  author: iron-fleet
+  permissions: api_access
+  trust_tier_required: 1
 ---
 
 # nz-nutrient-processor

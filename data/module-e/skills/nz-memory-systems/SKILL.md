@@ -1,23 +1,14 @@
 ---
 name: nz-memory-systems
-description: >
-  Use this skill whenever @STRAT or @HUNTER needs to persist knowledge
-  across a long-running NZ legal matter, when designing how case facts
-  should be stored and retrieved across agent sessions, when a matter has
-  accumulated enough history that retrieval quality is degrading, or when
-  @WARGAMER needs to reason over the full case history without reloading
-  all source documents. Also invoke when setting up a new matter in Iron
-  Fleet and deciding which memory architecture to use. Adapted from
-  muratcankoylan/Agent-Skills-for-Context-Engineering memory-systems —
-  Iron Fleet contextualised for NZ legal matter lifecycles, privilege-safe
-  memory, and multi-agent coordination.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_memory_systems.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever @STRAT or @HUNTER needs to persist knowledge across a long-running NZ legal matter, when designing how case facts should be stored and retrieved across agent sessions, when a matter has accumulated enough history that retrieval quality is degrading, or when @WARGAMER needs to reason over the full case history without reloading all source documents. Also invoke when setting up a new matter in Iron Fleet and deciding which memory architecture to use. Adapted from muratcankoylan/Agent-Skills-for-Context-Engineering memory-systems — Iron Fleet contextualised for NZ legal matter lifecycles, privilege-safe memory, and multi-agent coordination.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_memory_systems.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # nz-memory-systems

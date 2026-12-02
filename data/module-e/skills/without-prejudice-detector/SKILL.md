@@ -1,20 +1,14 @@
 ---
 name: without-prejudice-detector
-description: >
-  Use this skill whenever a piece of correspondence, letter, email, or document
-  needs to be classified for without-prejudice privilege status before it enters
-  the disclosure pipeline, is quoted in submissions, or is passed to @CLERK for
-  drafting. Invoke on any inbound correspondence being processed by @HUNTER or
-  @INGESTOR, even if the user has not explicitly requested privilege checking.
-  Also invoke before any outbound document references inbound correspondence.
-  Do not pass correspondence to downstream agents without running this skill first.
-mode: IRON
-version: 1.0.0
-source_kernel: without_prejudice_detector.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 2
+description: Use this skill whenever a piece of correspondence, letter, email, or document needs to be classified for without-prejudice privilege status before it enters the disclosure pipeline, is quoted in submissions, or is passed to @CLERK for drafting. Invoke on any inbound correspondence being processed by @HUNTER or @INGESTOR, even if the user has not explicitly requested privilege checking. Also invoke before any outbound document references inbound correspondence. Do not pass correspondence to downstream agents without running this skill first.
+metadata:
+  mode: IRON
+  version: 1.0.0
+  source_kernel: without_prejudice_detector.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 2
 ---
 
 # without-prejudice-detector

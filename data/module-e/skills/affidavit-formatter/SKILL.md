@@ -1,20 +1,13 @@
 ---
 name: affidavit-formatter
-description: >
-  Use this skill whenever @CLERK has produced affidavit prose that needs to be
-  wrapped in HCR-compliant affidavit structure before filing. Invoke when any
-  affidavit, supporting affidavit, or affidavit in reply is being prepared for
-  the High Court of New Zealand, even if the user has not explicitly requested
-  formatting. Also invoke when exhibit references are present in @CLERK output —
-  this skill applies HCR r9.68–9.89 structural requirements and wires in
-  exhibit-numberer (BN-01) output.
-mode: GLASS
-version: 1.0.0
-dependencies:
-  - exhibit-numberer
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever @CLERK has produced affidavit prose that needs to be wrapped in HCR-compliant affidavit structure before filing. Invoke when any affidavit, supporting affidavit, or affidavit in reply is being prepared for the High Court of New Zealand, even if the user has not explicitly requested formatting. Also invoke when exhibit references are present in @CLERK output — this skill applies HCR r9.68–9.89 structural requirements and wires in exhibit-numberer (BN-01) output.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  dependencies: exhibit-numberer
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # affidavit-formatter

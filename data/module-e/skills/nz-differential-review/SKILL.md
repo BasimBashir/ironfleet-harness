@@ -1,22 +1,14 @@
 ---
 name: nz-differential-review
-description: >
-  Use this skill whenever a pull request, commit diff, or code change to
-  Iron Fleet needs security-focused review before Basim merges it. Invoke
-  when reviewing any skill addition, agent modification, MCP tool change,
-  or infrastructure change. Also invoke when a new skill is submitted by
-  an external contributor, when reviewing changes to privilege protection
-  logic, or when any authentication or data handling code is modified.
-  Adapted from trailofbits/skills differential-review — Iron Fleet
-  contextualised for skill supply chain security, privilege guard integrity,
-  and NZ legal data handling requirements.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_differential_review.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever a pull request, commit diff, or code change to Iron Fleet needs security-focused review before Basim merges it. Invoke when reviewing any skill addition, agent modification, MCP tool change, or infrastructure change. Also invoke when a new skill is submitted by an external contributor, when reviewing changes to privilege protection logic, or when any authentication or data handling code is modified. Adapted from trailofbits/skills differential-review — Iron Fleet contextualised for skill supply chain security, privilege guard integrity, and NZ legal data handling requirements.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_differential_review.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # nz-differential-review

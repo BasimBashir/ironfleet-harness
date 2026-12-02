@@ -1,24 +1,15 @@
 ---
 name: hearing-bundle-assembler
-description: >
-  Use this skill whenever an electronic hearing bundle or common bundle needs
-  to be assembled from individual exhibit PDFs into a single consecutively
-  paginated document per HCR r9.4 and Electronic Bundle Practice Note 2019
-  (HCPN 2019/1). Invoke when @CLERK or @PLANNER triggers bundle assembly,
-  even if the user has not explicitly requested PDF merging. Requires
-  pagination-index-mapper (BN-05) output as input — do not invoke without
-  a confirmed page_map.
-mode: GLASS
-version: 1.0.0
-source_kernel: hearing_bundle_assembler.py
-function: run
-dependencies:
-  - pagination-index-mapper
-  - exhibit-numberer
-author: iron-fleet
-permissions:
-  - file_write
-trust_tier_required: 1
+description: Use this skill whenever an electronic hearing bundle or common bundle needs to be assembled from individual exhibit PDFs into a single consecutively paginated document per HCR r9.4 and Electronic Bundle Practice Note 2019 (HCPN 2019/1). Invoke when @CLERK or @PLANNER triggers bundle assembly, even if the user has not explicitly requested PDF merging. Requires pagination-index-mapper (BN-05) output as input — do not invoke without a confirmed page_map.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: hearing_bundle_assembler.py
+  function: run
+  dependencies: pagination-index-mapper, exhibit-numberer
+  author: iron-fleet
+  permissions: file_write
+  trust_tier_required: 1
 ---
 
 # hearing-bundle-assembler

@@ -1,20 +1,15 @@
 ---
 name: exhibit-numberer
-description: >
-  Use this skill whenever an affidavit or hearing bundle requires sequential exhibit
-  labels to be assigned to a list of documents. Invoke when @SCRIBE is assembling
-  an affidavit and a document list is present, even if the user has not explicitly
-  requested exhibit numbering. Also invoke when hearing-bundle-assembler (BN-04)
-  requires a pre-labelled exhibit schedule. Trigger on any input containing
-  documents: list with filename and date fields in an affidavit assembly context.
-iron_logic: true
-version: 1.0.0
-source_kernel: exhibit_numberer.py
-function: run
-mode: both
-author: iron-fleet
-permissions: []
-trust_tier_required: 0
+description: "Use this skill whenever an affidavit or hearing bundle requires sequential exhibit labels to be assigned to a list of documents. Invoke when @SCRIBE is assembling an affidavit and a document list is present, even if the user has not explicitly requested exhibit numbering. Also invoke when hearing-bundle-assembler (BN-04) requires a pre-labelled exhibit schedule. Trigger on any input containing documents: list with filename and date fields in an affidavit assembly context."
+metadata:
+  iron_logic: true
+  version: 1.0.0
+  source_kernel: exhibit_numberer.py
+  function: run
+  mode: both
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 0
 ---
 
 # exhibit-numberer

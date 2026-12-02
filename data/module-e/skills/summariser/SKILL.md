@@ -1,18 +1,12 @@
 ---
 name: summariser
-description: >
-  Use this skill whenever a case document, correspondence bundle, or legal
-  matter requires summarisation for either practitioner review or client
-  communication. Invoke when @CLERK or @STRAT needs a summary of case
-  progress, when a client update is required, or when a practitioner needs
-  a technical brief of a matter. Two levels: practitioner (technical,
-  citations preserved) and client (plain English, no jargon). Always invoke
-  with an explicit level parameter — never default silently.
-mode: GLASS
-version: 1.0.0
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: "Use this skill whenever a case document, correspondence bundle, or legal matter requires summarisation for either practitioner review or client communication. Invoke when @CLERK or @STRAT needs a summary of case progress, when a client update is required, or when a practitioner needs a technical brief of a matter. Two levels: practitioner (technical, citations preserved) and client (plain English, no jargon). Always invoke with an explicit level parameter — never default silently."
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # summariser

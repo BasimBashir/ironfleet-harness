@@ -1,23 +1,14 @@
 ---
 name: nz-contract-reviewer
-description: >
-  Use this skill whenever a commercial contract, vendor agreement, service
-  agreement, or any binding legal document needs clause-by-clause review
-  against NZ commercial standards and the organisation's playbook positions. Invoke when
-  @CLERK or @STRAT receives a contract for review, when a counterparty
-  agreement arrives, or when a user asks to review, redline, or assess any
-  contract. Also invoke when assessing NDA risk, IP clauses, data protection
-  obligations, or liability exposure in any agreement governed by NZ law.
-  Adapted from lawvable/awesome-legal-skills contract-review-anthropic and
-  legal-risk-assessment-anthropic — NZ-contextualised for CCLA 2017, Privacy
-  Act 2020, and HCR 2016 jurisdiction.
-mode: IRON
-version: 1.0.0
-source_kernel: nz_contract_reviewer.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 2
+description: Use this skill whenever a commercial contract, vendor agreement, service agreement, or any binding legal document needs clause-by-clause review against NZ commercial standards and the organisation's playbook positions. Invoke when @CLERK or @STRAT receives a contract for review, when a counterparty agreement arrives, or when a user asks to review, redline, or assess any contract. Also invoke when assessing NDA risk, IP clauses, data protection obligations, or liability exposure in any agreement governed by NZ law. Adapted from lawvable/awesome-legal-skills contract-review-anthropic and legal-risk-assessment-anthropic — NZ-contextualised for CCLA 2017, Privacy Act 2020, and HCR 2016 jurisdiction.
+metadata:
+  mode: IRON
+  version: 1.0.0
+  source_kernel: nz_contract_reviewer.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 2
 ---
 
 # nz-contract-reviewer

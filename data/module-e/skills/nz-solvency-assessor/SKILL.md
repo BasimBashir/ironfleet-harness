@@ -1,58 +1,18 @@
 ---
 name: nz-solvency-assessor
-version: "1.0.0"
-description: >
-  Responsible lending compliance checks under the Credit Contracts and Consumer
-  Finance Act 2003 (NZ), including affordability assessment and total cost of
-  credit calculation.
-source_kernel: cccfa_2003.py
-function: check_compliance
-when_to_use: >
-  Use when assessing whether a loan meets responsible lending obligations,
-  calculating affordability ratios, computing total cost of credit, or
-  checking for potential borrower hardship.
-parameters:
-  loan_details:
-    type: object
-    required: true
-    description: >
-      Dict with required keys: borrower_annual_income (> 0),
-      borrower_monthly_expenses (>= 0), loan_amount (> 0),
-      annual_interest_rate (>= 0), loan_term_months (> 0).
-      Optional: fees (>= 0, default 0).
-returns:
-  is_compliant:
-    type: boolean
-    description: "Whether the loan passes all compliance checks."
-  issues:
-    type: array
-    description: "List of compliance issues found."
-  monthly_repayment:
-    type: number
-    description: "Monthly repayment amount (2 dp)."
-  total_interest:
-    type: number
-    description: "Total interest over term (2 dp)."
-  total_cost_of_credit:
-    type: number
-    description: "Total interest + fees (2 dp)."
-  total_repayment:
-    type: number
-    description: "Total amount repaid (2 dp)."
-  affordability_ratio:
-    type: number
-    description: "Repayment / disposable income ratio (null if no disposable income)."
-  monthly_surplus:
-    type: number
-    description: "Disposable income minus repayment (2 dp)."
-  risk_level:
-    type: string
-    description: "LOW, MEDIUM, HIGH, or CRITICAL."
-iron_logic: true
-mode: both
-author: iron-fleet
-permissions: []
-trust_tier_required: 2
+description: Responsible lending compliance checks under the Credit Contracts and Consumer Finance Act 2003 (NZ), including affordability assessment and total cost of credit calculation.
+metadata:
+  version: 1.0.0
+  source_kernel: cccfa_2003.py
+  function: check_compliance
+  when_to_use: Use when assessing whether a loan meets responsible lending obligations, calculating affordability ratios, computing total cost of credit, or checking for potential borrower hardship.
+  parameters: loan_details
+  returns: is_compliant, issues, monthly_repayment, total_interest, total_cost_of_credit, total_repayment, affordability_ratio, monthly_surplus, risk_level
+  iron_logic: true
+  mode: both
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 2
 ---
 
 # NZ Solvency Assessor (CCCFA 2003)
@@ -97,4 +57,49 @@ result = execute_skill("nz-solvency-assessor", {
     }
 })
 # → {"is_compliant": True, "monthly_repayment": 625.47, ...}
+```
+
+## Parameters
+
+```yaml
+loan_details:
+  type: object
+  required: true
+  description: 'Dict with required keys: borrower_annual_income (> 0), borrower_monthly_expenses
+    (>= 0), loan_amount (> 0), annual_interest_rate (>= 0), loan_term_months (> 0).
+    Optional: fees (>= 0, default 0).
+
+    '
+```
+
+## Returns
+
+```yaml
+is_compliant:
+  type: boolean
+  description: Whether the loan passes all compliance checks.
+issues:
+  type: array
+  description: List of compliance issues found.
+monthly_repayment:
+  type: number
+  description: Monthly repayment amount (2 dp).
+total_interest:
+  type: number
+  description: Total interest over term (2 dp).
+total_cost_of_credit:
+  type: number
+  description: Total interest + fees (2 dp).
+total_repayment:
+  type: number
+  description: Total amount repaid (2 dp).
+affordability_ratio:
+  type: number
+  description: Repayment / disposable income ratio (null if no disposable income).
+monthly_surplus:
+  type: number
+  description: Disposable income minus repayment (2 dp).
+risk_level:
+  type: string
+  description: LOW, MEDIUM, HIGH, or CRITICAL.
 ```

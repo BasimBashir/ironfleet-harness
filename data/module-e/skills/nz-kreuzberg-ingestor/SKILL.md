@@ -1,22 +1,14 @@
 ---
 name: nz-kreuzberg-ingestor
-description: >
-  Use this skill whenever @INGESTOR needs to extract text, tables, or
-  metadata from any document entering the Iron Fleet corpus. Invoke when
-  processing PDFs, DOCX, XLSX, images, HTML, email, or any of the 88+
-  supported formats. Especially invoke for scanned NZ High Court affidavits
-  requiring OCR, discovery sets requiring batch extraction, and financial
-  statements requiring table extraction for @CITATION. Also invoke when
-  classifying documents by Trust Tier using extracted metadata. Adapted from
-  kreuzberg-dev/kreuzberg — Iron Fleet contextualised for Category A
-  deterministic extraction, SHA-256 integrity, and NZ legal corpus ingestion.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_kreuzberg_ingestor.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 0
+description: Use this skill whenever @INGESTOR needs to extract text, tables, or metadata from any document entering the Iron Fleet corpus. Invoke when processing PDFs, DOCX, XLSX, images, HTML, email, or any of the 88+ supported formats. Especially invoke for scanned NZ High Court affidavits requiring OCR, discovery sets requiring batch extraction, and financial statements requiring table extraction for @CITATION. Also invoke when classifying documents by Trust Tier using extracted metadata. Adapted from kreuzberg-dev/kreuzberg — Iron Fleet contextualised for Category A deterministic extraction, SHA-256 integrity, and NZ legal corpus ingestion.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_kreuzberg_ingestor.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 0
 ---
 
 # nz-kreuzberg-ingestor

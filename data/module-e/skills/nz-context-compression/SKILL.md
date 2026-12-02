@@ -1,22 +1,14 @@
 ---
 name: nz-context-compression
-description: >
-  Use this skill whenever an Iron Fleet agent session approaches context
-  limits, when @HUNTER is processing large judgment sets, when @STRAT is
-  reasoning over a full case history, or when @SUMMARISER needs to compress
-  a large document bundle before summarising. Invoke when context utilisation
-  exceeds 70%, when tool outputs are verbose and consuming excessive tokens,
-  or when a long-running matter session shows signs of context degradation.
-  Adapted from muratcankoylan/Agent-Skills-for-Context-Engineering
-  context-compression — Iron Fleet contextualised for NZ legal matter
-  lifecycles, privilege-safe compression, and multi-agent orchestration.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_context_compression.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever an Iron Fleet agent session approaches context limits, when @HUNTER is processing large judgment sets, when @STRAT is reasoning over a full case history, or when @SUMMARISER needs to compress a large document bundle before summarising. Invoke when context utilisation exceeds 70%, when tool outputs are verbose and consuming excessive tokens, or when a long-running matter session shows signs of context degradation. Adapted from muratcankoylan/Agent-Skills-for-Context-Engineering context-compression — Iron Fleet contextualised for NZ legal matter lifecycles, privilege-safe compression, and multi-agent orchestration.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_context_compression.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # nz-context-compression

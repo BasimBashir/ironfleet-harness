@@ -1,23 +1,14 @@
 ---
 name: what-if-dashboard
-description: >
-  Use whenever a variable in a matter changes and the impact on simulation outcomes
-  needs to be assessed — for example, when the demand amount is revised, a party's
-  reservation value shifts, a deadline moves, or new evidence changes a probability
-  estimate. Accepts exactly one variable change per invocation and re-runs all
-  applicable simulation modules (BATNA, Monte Carlo, Nash, Decision Tree, Sensitivity,
-  Real Options, Markov, Bayesian, Causal) to produce a structured before/after
-  comparison. Do NOT invoke for multi-variable changes — flag those with
-  [MULTI-VARIABLE — MANUAL REVIEW] and halt. This skill feeds @SCRIBE for matter
-  file formatting; it does not render output itself.
-mode: GLASS
-version: 1.0.0
-languages: [en]
-dependencies:
-  - batna-analyzer
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use whenever a variable in a matter changes and the impact on simulation outcomes needs to be assessed — for example, when the demand amount is revised, a party's reservation value shifts, a deadline moves, or new evidence changes a probability estimate. Accepts exactly one variable change per invocation and re-runs all applicable simulation modules (BATNA, Monte Carlo, Nash, Decision Tree, Sensitivity, Real Options, Markov, Bayesian, Causal) to produce a structured before/after comparison. Do NOT invoke for multi-variable changes — flag those with [MULTI-VARIABLE — MANUAL REVIEW] and halt. This skill feeds @SCRIBE for matter file formatting; it does not render output itself.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  languages: en
+  dependencies: batna-analyzer
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 ## Purpose

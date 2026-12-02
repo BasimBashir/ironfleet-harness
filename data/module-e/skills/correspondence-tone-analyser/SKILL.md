@@ -1,18 +1,12 @@
 ---
 name: correspondence-tone-analyser
-description: >
-  Use this skill whenever inbound legal correspondence needs tone classification
-  before @HUNTER or @CLERK processes it, when a practitioner needs to set a
-  target tone for an outbound draft, or when a @CLERK draft needs validation
-  against a previously set tone target. Invoke on any correspondence being
-  processed by @HUNTER even if tone analysis has not been explicitly requested.
-  Three modes: INBOUND (classify incoming), OUTBOUND_TARGET (set practitioner
-  intent), OUTBOUND_VALIDATE (check @CLERK draft against target).
-mode: IRON
-version: 1.0.0
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: "Use this skill whenever inbound legal correspondence needs tone classification before @HUNTER or @CLERK processes it, when a practitioner needs to set a target tone for an outbound draft, or when a @CLERK draft needs validation against a previously set tone target. Invoke on any correspondence being processed by @HUNTER even if tone analysis has not been explicitly requested. Three modes: INBOUND (classify incoming), OUTBOUND_TARGET (set practitioner intent), OUTBOUND_VALIDATE (check @CLERK draft against target)."
+metadata:
+  mode: IRON
+  version: 1.0.0
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # correspondence-tone-analyser

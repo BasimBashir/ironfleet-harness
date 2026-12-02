@@ -1,20 +1,14 @@
 ---
 name: nz-court-calendar
-description: >
-  Use this skill whenever a NZ court deadline, filing date, or working-day
-  period needs to be calculated for a High Court matter. Invoke when @MANAGER
-  or @PLANNER needs to compute response deadlines, filing windows, or hearing
-  countdowns from a service date or event date. Also invoke when the user
-  mentions any statutory period ("28 days", "within 20 working days") in
-  connection with NZ court proceedings. Delegates working-day arithmetic to
-  helpers/nz_calendar.py — do not reimplement date logic.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_court_calendar.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 0
+description: Use this skill whenever a NZ court deadline, filing date, or working-day period needs to be calculated for a High Court matter. Invoke when @MANAGER or @PLANNER needs to compute response deadlines, filing windows, or hearing countdowns from a service date or event date. Also invoke when the user mentions any statutory period ("28 days", "within 20 working days") in connection with NZ court proceedings. Delegates working-day arithmetic to helpers/nz_calendar.py — do not reimplement date logic.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_court_calendar.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 0
 ---
 
 # nz-court-calendar

@@ -1,23 +1,14 @@
 ---
 name: nz-property-based-testing
-description: >
-  Use this skill whenever writing tests for Iron Fleet skills or simulation
-  modules that involve serialization, parsing, mathematical calculations,
-  deterministic transformations, or data validation. Invoke automatically
-  when you detect encode/decode pairs, confidence score calculations,
-  date arithmetic, financial amount processing, or schema validation in any
-  skill script. Especially invoke for SIM-A-19 BATNA/WATNA calculations,
-  SIM-A-21 accuracy tracking, BN-01 label generation, and any Category A
-  Iron Logic skill. Adapted from trailofbits/skills property-based-testing
-  — Iron Fleet contextualised for NZ legal data patterns and Decimal
-  arithmetic requirements.
-mode: GLASS
-version: 1.0.0
-source_kernel: nz_property_based_testing.py
-function: run
-author: iron-fleet
-permissions: []
-trust_tier_required: 1
+description: Use this skill whenever writing tests for Iron Fleet skills or simulation modules that involve serialization, parsing, mathematical calculations, deterministic transformations, or data validation. Invoke automatically when you detect encode/decode pairs, confidence score calculations, date arithmetic, financial amount processing, or schema validation in any skill script. Especially invoke for SIM-A-19 BATNA/WATNA calculations, SIM-A-21 accuracy tracking, BN-01 label generation, and any Category A Iron Logic skill. Adapted from trailofbits/skills property-based-testing — Iron Fleet contextualised for NZ legal data patterns and Decimal arithmetic requirements.
+metadata:
+  mode: GLASS
+  version: 1.0.0
+  source_kernel: nz_property_based_testing.py
+  function: run
+  author: iron-fleet
+  permissions: ""
+  trust_tier_required: 1
 ---
 
 # nz-property-based-testing
