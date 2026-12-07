@@ -60,6 +60,10 @@ def test_version_is_single_sourced():
     import harness
     deps = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert harness.__version__ == deps["project"]["version"]
+    # the installer carries its own copy (1.0.2 shipped labelled right; 1.0.3 nearly did not)
+    iss = (ROOT / "scripts" / "ironfleet-setup.iss").read_text(encoding="utf-8").splitlines()
+    assert f"AppVersion={harness.__version__}" in iss
+    assert f"VersionInfoVersion={harness.__version__}" in iss
 
 
 def test_changelog_covers_the_current_version():
