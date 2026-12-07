@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
-import { MembersView, UsersView } from "./screens/Users.jsx";
+import { MembersView, UsersView, uploadStatus } from "./screens/Users.jsx";
+
+// A10 row 8: a failed upload left the previous "Uploaded <name>." under the form next to the
+// new error, so the screen said both that it worked and that it failed
+describe("uploadStatus", () => {
+  it("names the last upload only while no later command has failed", () => {
+    expect(uploadStatus("a10-skill", null)).toBe("Uploaded a10-skill.");
+    expect(uploadStatus("a10-skill", { status: 422, message: "SKILL.md is larger than 256 KB" })).toBe("");
+    expect(uploadStatus("", null)).toBe("");
+  });
+});
 
 // M10 T5 — users/roles admin + matter membership; 05 §12: no permission ⇒ mutation controls hidden,
 // but the reason stays discoverable (lock row, like the Audit tab)
