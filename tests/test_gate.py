@@ -376,3 +376,22 @@ async def test_failed_call_says_why_and_names_a_missing_key(monkeypatch, tmp_pat
     p = gate.registry.get("mini1").model_copy(update={"tier": "cloud"})
     with pytest.raises(RuntimeError, match=r"HTTP 401.*no API key is set"):
         await gate._default_transport(p, {"model": "m"})
+
+
+@pytest.mark.asyncio
+async def test_failed_embedding_and_rerank_calls_say_why(monkeypatch, tmp_path, fake_transport):
+    # A9 (Mac 1.0.2 retest): 1.0.2 surfaced the HTTP reason for chat calls only; an ingest that
+    # hit an unloaded bge-m3 said just "embeddings call failed".
+    import harness.providers.http_fetch as hf
+    async def failing(url, headers, payload=None, errors=None, **kw):
+        if errors is not None:  # today's embedding/rerank transports pass no list
+            errors.append('HTTP 404: model "bge-m3:567m" not found')
+        return None
+    monkeypatch.setattr(hf, "openai_fetch", failing)
+    monkeypatch.setattr("harness.keychain._kv", {})
+    gate = _gate(tmp_path, fake_transport)
+    p = gate.registry.get("mini1")
+    with pytest.raises(RuntimeError, match=r"embeddings call failed \(HTTP 404.*bge-m3"):
+        await gate._default_embedding_transport(p, {"model": "m", "input": ["x"]})
+    with pytest.raises(RuntimeError, match=r"rerank call failed \(HTTP 404"):
+        await gate._default_rerank_transport(p, {"model": "m", "query": "q", "documents": ["d"]})

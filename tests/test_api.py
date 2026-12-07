@@ -627,3 +627,37 @@ def test_failed_reupload_keeps_the_previous_version(api_world, monkeypatch):  # 
         pass
     assert target.read_bytes() == before
     assert [p.name for p in target.parent.iterdir()] == ["SKILL.md"], "temp file left behind"
+
+
+def test_ingest_says_the_embedding_model_is_down_instead_of_a_500(api_world, monkeypatch):  # A9
+    # Mac 1.0.2 retest: three ingests died as a raw 500 while bge-m3 was not loaded yet.
+    from harness.gate import GateRefusal
+    from harness.service import ingest
+    w, mid = api_world, api_world.A["mid"]
+    h = w.h("admin")
+    up = w.client.post(f"/api/v1/matters/{mid}/documents?filename=late.txt",
+                       content=b"z", headers=h).json()
+
+    def down(m, source):
+        raise GateRefusal("all embedding candidates failed; last: provider ollama-embed "
+                          "embeddings call failed (ConnectError: connection refused)")
+    monkeypatch.setattr(ingest, "ingest_source", down)
+    try:
+        r = w.client.post(f"/api/v1/matters/{mid}/documents/ingest", json={}, headers=h)
+    except GateRefusal:
+        pytest.fail("GateRefusal escaped the service layer and became a 500")
+    assert (r.status_code, code(r)) == (503, "embedding_unavailable"), r.text
+    msg = r.json()["error"]["message"]
+    assert "bge-m3" in msg and "ConnectError" in msg, msg
+
+    def status():
+        return {d["doc_id"]: d["ingest_status"] for d in w.client.get(
+            f"/api/v1/matters/{mid}/documents", headers=h).json()["items"]}
+    assert status()[up["doc_id"]] != "ingested"
+
+    # the model comes back: the same request now ingests (ingest is idempotent per document)
+    monkeypatch.setattr(ingest, "ingest_source", lambda m, source: {
+        "ingested": [Path(up["path"]).name], "skipped_by_resume": [], "skipped": []})
+    r = w.client.post(f"/api/v1/matters/{mid}/documents/ingest", json={}, headers=h)
+    assert r.status_code == 202, r.text
+    assert status()[up["doc_id"]] == "ingested"
