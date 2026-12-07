@@ -11,6 +11,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from harness.gate import GateRefusal
 from harness.service import authz, ingest
 from harness.workflow import audit
 
@@ -79,7 +80,13 @@ def ingest_doc(con, principal: dict, matter_id: str, body: dict,
         if not Path(source).is_dir():
             raise authz.ServiceError(422, "validation_failed",
                                      "uploaded document files are missing on disk")
-    report = ingest.ingest_source(matter_id, source)
+    try:
+        report = ingest.ingest_source(matter_id, source)
+    except GateRefusal as exc:
+        raise authz.ServiceError(
+            503, "embedding_unavailable",
+            f"The local embedding model is not available ({exc}). Check that Ollama is "
+            "running and bge-m3:567m is pulled, then retry.") from exc
     # UX-5: each upload's status from what the report says happened to ITS stored file
     # (ingest names sources by file name), never "ingested" for a file it skipped
     names = lambda v: [v] if isinstance(v, str) else list(v or [])  # noqa: E731

@@ -17,6 +17,8 @@ single source — the drift test pins `harness.__version__` to it).
 - Mounting a workspace now removes skills that are no longer offered or uploaded.
 - Skill uploads are recorded with a sha256 of their content, and never go live without
   their audit entry.
+- Ingesting while the local embedding model is down now returns a clear 503 telling you to
+  start Ollama and pull bge-m3, instead of a server error; embedding and rerank failures say why.
 
 ### Changed
 - Brought the version label up to the release number, including the installer's own copy.

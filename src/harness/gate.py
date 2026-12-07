@@ -117,9 +117,12 @@ class EgressGate:
         from harness.providers.http_fetch import openai_fetch
         key = get_key(provider.name) or ""
         headers = {"Authorization": f"Bearer {key}"} if key else {}
-        result = await openai_fetch(f"{provider.base_url.rstrip('/')}/embeddings", headers, payload)
+        errs: list[str] = []
+        result = await openai_fetch(f"{provider.base_url.rstrip('/')}/embeddings", headers, payload,
+                                    errors=errs)
         if result is None:
-            raise RuntimeError(f"provider {provider.name} embeddings call failed")
+            why = errs[0] if errs else "no response"
+            raise RuntimeError(f"provider {provider.name} embeddings call failed ({why})")
         return result
 
     async def _default_rerank_transport(self, provider: ProviderConfig, payload: dict) -> dict:
@@ -129,9 +132,12 @@ class EgressGate:
         from harness.providers.http_fetch import openai_fetch
         key = get_key(provider.name) or ""
         headers = {"Authorization": f"Bearer {key}"} if key else {}
-        result = await openai_fetch(f"{provider.base_url.rstrip('/')}/rerank", headers, payload)
+        errs: list[str] = []
+        result = await openai_fetch(f"{provider.base_url.rstrip('/')}/rerank", headers, payload,
+                                    errors=errs)
         if result is None:
-            raise RuntimeError(f"provider {provider.name} rerank call failed")
+            why = errs[0] if errs else "no response"
+            raise RuntimeError(f"provider {provider.name} rerank call failed ({why})")
         return result
 
     def _provenance_of(self, provider: ProviderConfig, result: dict) -> ProvenanceReport:
