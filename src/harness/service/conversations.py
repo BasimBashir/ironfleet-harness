@@ -110,8 +110,10 @@ def healthz(con) -> dict:
     queue = con.execute("SELECT COUNT(*) FROM tasks t JOIN executions e USING(execution_id)"
                         " WHERE e.state='executing' AND t.state IN ('pending','running')"
                         ).fetchone()[0]
+    from harness import __version__
     return {"stores": "ok", "proxy_bound": True, "providers": doctor,
-            "version": "v1", "queue_depth": queue, "trace_errors": trace_errors(con)}
+            "version": "v1", "app_version": __version__,
+            "queue_depth": queue, "trace_errors": trace_errors(con)}
 
 
 def audit_list(con, principal: dict, *, matter_id: str = "", limit: int = 50,

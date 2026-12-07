@@ -75,6 +75,15 @@ def test_healthz_needs_no_token(api_world):
     assert r.status_code == 200 and r.json()["stores"] == "ok"
 
 
+def test_healthz_reports_the_app_version(api_world):
+    # A10 row 1: /healthz said only "version": "v1" (the API version), so the running
+    # release could not be read from it; the installed exe must say 1.0.3 there too.
+    import harness
+    body = api_world.client.get("/healthz").json()
+    assert body["app_version"] == harness.__version__
+    assert body["version"] == "v1"                   # the API version stays as it was
+
+
 def test_document_text_is_the_extracted_reading_view(api_world):  # M13.4
     w = api_world
     r = w.client.get(f"/api/v1/documents/{w.A['doc_id']}/text", headers=w.h("reader"))
