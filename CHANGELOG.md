@@ -15,6 +15,8 @@ single source — the drift test pins `harness.__version__` to it).
 - Skills whose tool is not built yet are no longer offered to agents (5 of 26 offered until
   the deferred tools are ported).
 - Mounting a workspace now removes skills that are no longer offered or uploaded.
+- Skill uploads are recorded with a sha256 of their content, and never go live without
+  their audit entry.
 
 ### Changed
 - Brought the version label up to the release number.
