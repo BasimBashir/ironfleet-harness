@@ -565,3 +565,65 @@ def test_seed_operator_creates_missing_store(harness_home, monkeypatch):
         assert con.execute("SELECT 1 FROM users WHERE username='admin'").fetchone()
     finally:
         con.close()
+
+
+def _skill_audit_rows(api_world):
+    from harness.service import system
+    con = system.open_db(api_world.root)
+    try:
+        return [dict(r) for r in con.execute(
+            "SELECT target, inputs_digest FROM audit_events WHERE action='skill.uploaded'")]
+    finally:
+        con.close()
+
+
+def test_skill_upload_records_the_sha256_of_the_stored_bytes(api_world):  # A8
+    import hashlib
+    from test_api_authz import SKILL
+    c, h = api_world.client, api_world.h("admin")
+    r = c.post("/api/v1/skills?name=hashed-skill", content=SKILL, headers=h)
+    assert r.status_code == 201, r.text
+    stored = (Path(api_world.app.state.store_root) / "skills" / "hashed-skill" / "SKILL.md").read_bytes()
+    digest = hashlib.sha256(stored).hexdigest()
+    body = r.json()
+    assert body.get("data", body)["sha256"] == digest
+    assert {"target": "hashed-skill", "inputs_digest": digest} in _skill_audit_rows(api_world)
+
+
+def test_skill_upload_leaves_nothing_live_when_the_audit_write_fails(api_world, monkeypatch):  # A8
+    from harness.service import skills
+    from test_api_authz import SKILL
+    c, h = api_world.client, api_world.h("admin")
+    target = Path(api_world.app.state.store_root) / "skills" / "audit-fails" / "SKILL.md"
+
+    def boom(*a, **k):
+        raise RuntimeError("audit store unavailable")
+    monkeypatch.setattr(skills.audit, "append", boom)
+    try:
+        status = c.post("/api/v1/skills?name=audit-fails", content=SKILL, headers=h).status_code
+    except RuntimeError:
+        status = 500
+    assert status >= 500
+    assert not target.exists(), "the skill went live with no audit record"
+    assert not [r for r in _skill_audit_rows(api_world) if r["target"] == "audit-fails"]
+    assert not target.parent.exists() or not any(target.parent.iterdir()), "temp file left behind"
+
+
+def test_failed_reupload_keeps_the_previous_version(api_world, monkeypatch):  # A8
+    from harness.service import skills
+    from test_api_authz import SKILL
+    c, h = api_world.client, api_world.h("admin")
+    assert c.post("/api/v1/skills?name=kept-skill", content=SKILL, headers=h).status_code == 201
+    target = Path(api_world.app.state.store_root) / "skills" / "kept-skill" / "SKILL.md"
+    before = target.read_bytes()
+
+    def boom(*a, **k):
+        raise RuntimeError("audit store unavailable")
+    monkeypatch.setattr(skills.audit, "append", boom)
+    changed = SKILL.replace(b"description:", b"description: CHANGED", 1)
+    try:
+        c.post("/api/v1/skills?name=kept-skill", content=changed, headers=h)
+    except RuntimeError:
+        pass
+    assert target.read_bytes() == before
+    assert [p.name for p in target.parent.iterdir()] == ["SKILL.md"], "temp file left behind"
