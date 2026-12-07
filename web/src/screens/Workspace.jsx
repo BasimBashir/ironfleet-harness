@@ -740,11 +740,13 @@ export function AuditView({ chain, items, allMatters = false, onMore }) {
         : <p><span className="chip chip--failed" data-icon="⚠">Chain broken</span> first bad row: <span className="id">{chain.first_bad}</span></p>) : null}
       <table className="table" aria-label="Audit chain">
         <thead><tr><th scope="col">When</th>{allMatters ? <th scope="col">Matter</th> : null}<th scope="col">Actor</th>
-          <th scope="col">Action</th><th scope="col">Target</th><th scope="col">Hash</th></tr></thead>
+          <th scope="col">Action</th><th scope="col">Target</th><th scope="col">Inputs digest</th><th scope="col">Hash</th></tr></thead>
         <tbody>{items.map((r) => (
           <tr key={r.audit_id}><td>{new Date(r.ts).toLocaleString("en-NZ")}</td>
             {allMatters ? <td className="mono">{r.matter_id || "—"}</td> : null}<td>{r.actor}</td><td>{r.action}</td>
-            <td className="mono">{r.target}</td><td className="mono">{(r.hash || "").slice(0, 12)}</td></tr>))}</tbody>
+            <td className="mono">{r.target}</td>
+            <td className="mono" title={r.inputs_digest || ""}>{(r.inputs_digest || "").slice(0, 12)}</td>
+            <td className="mono">{(r.hash || "").slice(0, 12)}</td></tr>))}</tbody>
       </table>
       {onMore ? <p><button type="button" className="btn" onClick={onMore}>Load more</button></p> : null}
     </>

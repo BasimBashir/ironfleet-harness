@@ -56,4 +56,12 @@ describe("AuditView firm-wide", () => {
     expect(one).not.toContain(">Matter<");
     expect(one).not.toContain("Load more");
   });
+  it("shows each row's inputs digest, so a skill upload's sha256 is readable (A10 row 8)", () => {
+    const sha = "1cfa972f53895595d2393ea75503e4944d81359417d4da71d98c3141756754c4";
+    const h = renderToString(<AuditView chain={{ ok: true }} allMatters
+      items={[{ ...rows[0], action: "skill.uploaded", target: "a10-skill", inputs_digest: sha }]} />);
+    expect(h).toContain(">Inputs digest<");
+    expect(h).toContain(`title="${sha}"`);
+    expect(h).toContain(`>${sha.slice(0, 12)}<`);
+  });
 });
