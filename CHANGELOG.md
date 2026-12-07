@@ -19,7 +19,7 @@ single source — the drift test pins `harness.__version__` to it).
   their audit entry.
 
 ### Changed
-- Brought the version label up to the release number.
+- Brought the version label up to the release number, including the installer's own copy.
 
 ## [1.0.2] — 2026-11-27
 
