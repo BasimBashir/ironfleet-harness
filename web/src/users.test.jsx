@@ -4,11 +4,17 @@ import { MembersView, UsersView, uploadStatus } from "./screens/Users.jsx";
 
 // A10 row 8: a failed upload left the previous "Uploaded <name>." under the form next to the
 // new error, so the screen said both that it worked and that it failed
+const big = { status: 422, message: "SKILL.md is larger than 256 KB" };
 describe("uploadStatus", () => {
   it("names the last upload only while no later command has failed", () => {
-    expect(uploadStatus("a10-skill", null)).toBe("Uploaded a10-skill.");
-    expect(uploadStatus("a10-skill", { status: 422, message: "SKILL.md is larger than 256 KB" })).toBe("");
-    expect(uploadStatus("", null)).toBe("");
+    expect(uploadStatus({ done: "a10-skill" }, null)).toBe("Uploaded a10-skill.");
+    expect(uploadStatus({ done: "a10-skill" }, big)).toBe("");
+    expect(uploadStatus({ done: "" }, null)).toBe("");
+  });
+  // A10 row 8, in the exe: the error showed only at the top of the page, ~700 px above the
+  // Upload button, so clicking Upload looked like nothing happened
+  it("says beside the button why the upload failed", () => {
+    expect(uploadStatus({ done: "", failed: true }, big)).toBe("Upload failed: SKILL.md is larger than 256 KB");
   });
 });
 

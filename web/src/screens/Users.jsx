@@ -7,8 +7,10 @@ import { useApi } from "../useApi.js";
 import { ErrorLine, Loading, allowed } from "../ui.jsx";
 import { CommandError, useCommand } from "./Workspace.jsx";
 
-// the success line yields to any later command's error, so both are never shown together
-export const uploadStatus = (done, error) => (done && !error ? `Uploaded ${done}.` : "");
+// the success line yields to any later command's error, so both are never shown together;
+// a failed upload says why beside the button (the page-top error is out of view down here)
+export const uploadStatus = ({ done, failed }, error) =>
+  error ? (failed ? `Upload failed: ${error.message}` : "") : done ? `Uploaded ${done}.` : "";
 
 export function UsersView({ users, roles, canAdmin, st, onCreate, onPatch, onSkill }) {
   const [f, setF] = useState({ username: "", password: "", role_id: "reader" });
@@ -24,6 +26,7 @@ export function UsersView({ users, roles, canAdmin, st, onCreate, onPatch, onSki
   const submitSkill = async (e) => {
     e.preventDefault();
     if (await onSkill(sk.name, sk.file)) { setSk({ name: "", file: null, done: sk.name }); e.target.reset(); }
+    else setSk({ ...sk, done: "", failed: true });
   };
   return (
     <div className="stack">
@@ -71,7 +74,7 @@ export function UsersView({ users, roles, canAdmin, st, onCreate, onPatch, onSki
         <input id="sk-file" type="file" required accept=".md,text/markdown"
           onChange={(e) => setSk({ ...sk, file: e.target.files[0] || null })} />
         <p><button type="submit" className="btn btn--primary" disabled={st.busy}>Upload skill</button></p>
-        <p role="status">{uploadStatus(sk.done, st.error)}</p>
+        <p role="status">{uploadStatus(sk, st.error)}</p>
       </form>
       <table className="table" aria-label="Roles">
         <thead><tr><th scope="col">Role</th><th scope="col">Permissions</th></tr></thead>
