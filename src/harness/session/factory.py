@@ -30,6 +30,7 @@ from pathlib import Path
 
 from harness.module_e.guard import guard_dir
 from harness.module_e.supervisor import load_routes
+from harness.module_e.tools import load_manifest
 from harness.session.driver import SessionDriver
 from harness.session.errors import record_error
 from harness.session.store import SessionStore, TurnRow
@@ -47,6 +48,22 @@ _STAGE_TOOLS = ("read", "glob", "grep", "task", "todowrite", "skill",
 # live crew: the md pinned drafting but the flag still said extraction, so
 # thomson1 served every stage no matter what the routing table promised.
 STAGE_MODEL = "gate-local/gate/drafting"
+
+TOOLS_YAML = Path(__file__).resolve().parents[3] / "data" / "module-e" / "tools.yaml"
+
+
+def _no_tool_rule() -> str:
+    """A5's other half (A10 row 5): withholding a skill is not enough — the model knows the law
+    and worked out a limitation date itself. Name every deferred tool's work and forbid it."""
+    work = [t.description.rstrip(".") for t in load_manifest(TOOLS_YAML).values()
+            if t.status != "ported"]
+    if not work:
+        return ""
+    return ("No working tool exists yet in this release for: " + "; ".join(work) + ". If the "
+            "task asks for any of these, do not work it out yourself — no limitation, filing or "
+            "deadline dates and no interest or money figures from your own knowledge. Write "
+            "[TOOL UNAVAILABLE] where the result would go, say the tool is not available in this "
+            "release, and say a lawyer must work it out.\n")
 
 
 @dataclass
@@ -169,7 +186,8 @@ def stage_agent_md(stage: str, instruction: str, tools: dict[str, bool] | None =
             "the 2026-10-21 live crew echoed their deliverables and wrote nothing). "
             "After writing, reply with only: the file path and a two-line summary. "
             "Ground every legal statement in ironfleet_corpus_search results; an "
-            "authority not found in the corpus must be flagged [NOT IN CORPUS].\n")
+            "authority not found in the corpus must be flagged [NOT IN CORPUS].\n"
+            + _no_tool_rule())
 
 
 def _stage_prompt(*, stage: str, instruction: str, agent: str, index: int, total: int,

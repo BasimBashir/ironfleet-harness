@@ -81,6 +81,17 @@ def test_stage_agent_md_writes_enabled_tools_open_mode():
     assert "  bash: false" in md and "  edit: false" in md
 
 
+def test_stage_agent_md_refuses_work_whose_tool_is_deferred():
+    """A10 row 5: with nz-limitation-act-checker withheld (A5), the intake stage of a real
+    run still worked out a limitation date from the model's own knowledge. Every stage
+    file names the deferred tools' work and tells the agent to say it is unavailable."""
+    md = stage_agent_md("intake", "state the limitation date")
+    assert "Limitation Act 2010 time-bar checking" in md
+    assert "Interest and financial exposure calculation under IMCA 2016" in md
+    assert "[TOOL UNAVAILABLE]" in md
+    assert "Detect without-prejudice" not in md          # ported: the agent may use it
+
+
 # -- stage handoff (P7's file carry + prompt carry, proven live) ---------------
 
 def test_stage_prompt_carries_the_previous_stage():
