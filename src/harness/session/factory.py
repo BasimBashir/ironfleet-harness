@@ -561,7 +561,9 @@ class FactoryRunner:
                                      f"Open flaw rows from the pre-pass and prior rounds: "
                                      f"{json.dumps(_open_rows(con, matter_ref))}. Write "
                                      f"your attacks as rows '[CRITICAL|MAJOR|MINOR] "
-                                     f"<class>: <detail>' and reply with them."),
+                                     f"<class>: <detail>' and reply with them. "
+                                     # no stage agent file for moot turns: the rule rides here
+                                     f"{_no_tool_rule().strip()}"),
                         index=1, total=1, task=task,
                         previous_stage=prev_stage, previous_summary=prev_summary)
                     arow = await self.driver.run_turn(session_id, matter_ref,
@@ -584,7 +586,7 @@ class FactoryRunner:
                                  f"or answering every open CRITICAL/MAJOR row: "
                                  f"{json.dumps(_open_rows(con, matter_ref))}. Write the "
                                  f"revised file, then reply with its path and a two-line "
-                                 f"summary."),
+                                 f"summary. {_no_tool_rule().strip()}"),
                     index=1, total=1, task=task, previous_stage=prev_stage,
                     previous_summary=prev_summary)
                 rrow = await self.driver.run_turn(

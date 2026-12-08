@@ -232,6 +232,17 @@ def test_deferring_a_statutory_demand_does_not_raise_one(tmp_path):
     assert "statutory_demand_not_computed" in kinds("Serve a statutory demand for $12,000.\n")
 
 
+def test_every_moot_turn_carries_the_deferred_tool_rule(tmp_path, monkeypatch):
+    """A10 row 5, in the exe: the moot turns run with no stage agent file, so the rule never
+    reached them, and the clerk's revise wrote the limitation date the earlier stages had
+    refused to compute back into the roadmap. Every moot prompt carries the rule."""
+    _, driver, _, _ = _run(tmp_path, monkeypatch, ["", "", "", "revised"], _clean_draft())
+    assert driver.calls
+    for agent, prompt in driver.calls:
+        assert "[TOOL UNAVAILABLE]" in prompt, agent
+        assert "Limitation Act 2010 time-bar checking" in prompt, agent
+
+
 def test_moot_attackers_get_the_draft_in_their_own_workspace(tmp_path, monkeypatch):
     """1.0.1 Windows: most refused reads were moot attackers reaching into the clerk's
     folder. Each attacker now finds the round's draft in its own workspace."""
