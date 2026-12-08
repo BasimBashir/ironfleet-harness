@@ -19,6 +19,13 @@ single source — the drift test pins `harness.__version__` to it).
   their audit entry.
 - Ingesting while the local embedding model is down now returns a clear 503 telling you to
   start Ollama and pull bge-m3, instead of a server error; embedding and rerank failures say why.
+- Agents asked for work whose tool is not built yet (a limitation date, an interest figure)
+  now write `[TOOL UNAVAILABLE]` and say a lawyer must do it, instead of working it out
+  themselves; this covers every stage and the moot gate's rounds.
+- `/healthz` reports the release as `app_version`.
+- The Audit tables show each row's inputs digest, so a skill upload's sha256 is visible.
+- A failed skill upload says why beside the Upload button, and no longer leaves the previous
+  "Uploaded …" line next to the error.
 
 ### Changed
 - Brought the version label up to the release number, including the installer's own copy.
