@@ -4,7 +4,7 @@ All notable changes to the IronFleet harness. Versions follow the zip name
 (`IronFleet-harness-<version>-<os>.zip`) and `pyproject.toml` (`version`, the
 single source — the drift test pins `harness.__version__` to it).
 
-## [1.0.3] — unreleased
+## [1.0.3] — 2026-12-08
 
 ### Fixed
 - Agents no longer load skills from the user's global skill folders
